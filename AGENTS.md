@@ -1,0 +1,10 @@
+# Precision Design System — repository instructions
+
+- Treat tokens/design.json as canonical. Modify it, then run npm run generate, npm test and npm run build. Never hand-edit generated CSS/XML.
+- Read docs/design-guide.md, docs/accessibility.md and docs/integration.md before changing UI.
+- Keep tokens framework-independent; use semantic roles and scoped CSS. Use text-on-accent for filled buttons and accent-text for links. Do not use decorative borders as the only necessary control outline.
+- Keep a consistent 4px spacing scale, tabular metrics, accessible interaction states, keyboard access, touch targets and reduced-motion support.
+- Never inject global UI styles into visited pages from extension content scripts. Use Shadow DOM or an isolated extension page.
+- Prefer native dp/sp and controls on Android. Do not change app behavior or storage as part of styling.
+- Add tests for new tokens, themes and supported states. Document limitations and exceptions. Pin consumed versions; do not silently change every project when this repository changes.
+- Avoid dependencies unless justified; no external font or script requests by default.

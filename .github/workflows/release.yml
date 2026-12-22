@@ -1,0 +1,56 @@
+name: Design System - Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency:
+  group: precision-release-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Validate version
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$GITHUB_REF_NAME" == "v$(node -p "require('./package.json').version")" ]]
+          [[ "$GITHUB_REF_NAME" == "v$(node -p "require('./tokens/design.json').version")" ]]
+      - run: npm test
+      - run: npm run build
+      - name: Package
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          tar -czf "release/precision-design-system-$GITHUB_REF_NAME.tar.gz" -C dist .
+          (cd release && sha256sum ./*.tar.gz > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-assets
+          path: release/
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-assets
+          path: release
+      - run: cd release && sha256sum --check SHA256SUMS.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "$GITHUB_REF_NAME" release/*.tar.gz release/SHA256SUMS.txt --verify-tag --generate-notes

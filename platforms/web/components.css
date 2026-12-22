@@ -1,0 +1,61 @@
+/* Starter components. No framework dependency. All selectors are scoped. */
+.precision-ui .surface-card {
+  padding: var(--card-padding);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+.precision-ui .surface-card--interactive:hover { border-color: var(--border-strong); }
+.precision-ui .button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: var(--control-height); padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--border-control); border-radius: var(--radius-md);
+  background: var(--bg-elevated); color: var(--text-primary);
+  font-weight: var(--weight-medium); text-decoration: none; text-align: center;
+  cursor: pointer; transition: background var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+.precision-ui .button:hover:not(:disabled) { background: var(--bg-hover); }
+.precision-ui .button:active:not(:disabled) { transform: scale(0.98); }
+.precision-ui .button--primary { background: var(--accent-primary); color: var(--text-on-accent); border-color: var(--accent-primary); }
+.precision-ui .button--primary:hover:not(:disabled) { background: var(--accent-hover); }
+.precision-ui .button--ghost { background: transparent; border-color: transparent; }
+.precision-ui .button--danger { color: var(--status-danger); border-color: var(--status-danger); background: var(--status-danger-bg); }
+.precision-ui .button--danger:hover:not(:disabled) { background: var(--bg-hover); }
+.precision-ui .button:disabled { cursor: not-allowed; opacity: 0.5; }
+.precision-ui .field { display: grid; gap: var(--space-2); min-width: 0; }
+.precision-ui .field > label { font-weight: var(--weight-medium); color: var(--text-secondary); }
+.precision-ui .input {
+  width: 100%; min-width: 0; min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3); color: var(--text-primary);
+  background: var(--bg-elevated); border: 1px solid var(--border-control); border-radius: var(--radius-md);
+}
+.precision-ui .input::placeholder { color: var(--text-muted); opacity: 1; }
+.precision-ui .input[aria-invalid="true"] { border-color: var(--status-danger); }
+.precision-ui .badge { display: inline-flex; gap: var(--space-1); align-items: center; border-radius: var(--radius-full); padding: var(--space-1) var(--space-2); font-size: var(--text-xs); background: var(--bg-elevated); color: var(--text-secondary); }
+.precision-ui .badge--success { color: var(--status-success); background: var(--status-success-bg); }
+.precision-ui .badge--warning { color: var(--status-warning); background: var(--status-warning-bg); }
+.precision-ui .badge--danger { color: var(--status-danger); background: var(--status-danger-bg); }
+.precision-ui .badge--info { color: var(--status-info); background: var(--status-info-bg); }
+.precision-ui .feedback { padding: var(--space-3); border: 1px solid var(--border-control); border-radius: var(--radius-md); }
+.precision-ui .feedback--error { background: var(--status-danger-bg); border-color: var(--status-danger); color: var(--status-danger); }
+.precision-ui .metric { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xl); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); }
+.precision-ui .glass-overlay { background: var(--bg-surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow-lg); }
+@supports (backdrop-filter: blur(12px)) {
+  .precision-ui .glass-overlay { background: var(--bg-glass); backdrop-filter: blur(12px); }
+}
+.precision-ui .skeleton { display: block; height: var(--space-4); background: var(--bg-hover); border-radius: var(--radius-xs); }
+.precision-ui .table-scroll { overflow-x: auto; }
+.precision-ui .data-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.precision-ui .data-table :where(th,td) { padding: var(--space-3); border-bottom: 1px solid var(--border-subtle); text-align: start; }
+.precision-ui .data-table th { color: var(--text-secondary); font-weight: var(--weight-medium); }
+@media (pointer: coarse) {
+  .precision-ui :where(.button,.input) { min-height: var(--touch-target); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .precision-ui .button:active:not(:disabled) { transform: none; }
+}
+@media (forced-colors: active) {
+  .precision-ui :where(.button,.input,.badge,.feedback) { border: 1px solid ButtonText; }
+  .precision-ui :where(:focus-visible) { outline-color: Highlight; }
+}

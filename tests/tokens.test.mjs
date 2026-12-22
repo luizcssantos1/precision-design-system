@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { design, generate } from '../scripts/generate.mjs';
+import { audit } from '../scripts/contrast.mjs';
+for(const result of audit(design)) test(result.name,()=>assert.ok(result.ratio >= result.min, result.ratio.toFixed(2)+' < '+result.min));
+test('Theme keys match',()=>assert.deepEqual(Object.keys(design.themes.dark).sort(),Object.keys(design.themes.light).sort()));
+for(const [name, variants] of Object.entries(design.accents)) test(name+' accent has complete theme variants',()=>{for(const theme of ['light','dark']) assert.deepEqual(Object.keys(variants[theme]).sort(), Object.keys(design.accents.blue.dark).sort());});
+for(const [name,values] of Object.entries(design.densities)) test(name+' density uses 4px grid',()=>{for(const k of ['card-padding','grid-gap','control-height','touch-target']) assert.equal(parseInt(values[k],10)%4,0,k);});
+test('Spacing scale uses 4px grid',()=>{for(const [k,v] of Object.entries(design.common)) if(k.startsWith('space-')) assert.equal(parseInt(v,10)%4,0,k);});
+for(const [path,content] of Object.entries(generate(design))) test(path+' matches source',async()=>assert.equal(await readFile(new URL('../'+path,import.meta.url),'utf8'),content));

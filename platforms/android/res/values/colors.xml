@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from tokens/design.json. Do not edit. -->
+<resources>
+    <color name="precision_bg_canvas">#fafafa</color>
+    <color name="precision_bg_surface">#ffffff</color>
+    <color name="precision_bg_elevated">#f4f4f5</color>
+    <color name="precision_bg_hover">#e4e4e7</color>
+    <color name="precision_border_control">#71717a</color>
+    <color name="precision_text_primary">#09090b</color>
+    <color name="precision_text_secondary">#52525b</color>
+    <color name="precision_text_muted">#62626b</color>
+    <color name="precision_status_success">#065f46</color>
+    <color name="precision_status_success_bg">#d1fae5</color>
+    <color name="precision_status_warning">#92400e</color>
+    <color name="precision_status_warning_bg">#fef3c7</color>
+    <color name="precision_status_danger">#b91c1c</color>
+    <color name="precision_status_danger_bg">#fee2e2</color>
+    <color name="precision_status_info">#155e75</color>
+    <color name="precision_status_info_bg">#cffafe</color>
+    <color name="precision_blue_accent_primary">#2563eb</color>
+    <color name="precision_blue_accent_hover">#1d4ed8</color>
+    <color name="precision_blue_accent_text">#1d4ed8</color>
+    <color name="precision_blue_text_on_accent">#ffffff</color>
+    <color name="precision_blue_border_focus">#1d4ed8</color>
+    <color name="precision_emerald_accent_primary">#047857</color>
+    <color name="precision_emerald_accent_hover">#065f46</color>
+    <color name="precision_emerald_accent_text">#065f46</color>
+    <color name="precision_emerald_text_on_accent">#ffffff</color>
+    <color name="precision_emerald_border_focus">#065f46</color>
+    <color name="precision_amber_accent_primary">#92400e</color>
+    <color name="precision_amber_accent_hover">#78350f</color>
+    <color name="precision_amber_accent_text">#92400e</color>
+    <color name="precision_amber_text_on_accent">#ffffff</color>
+    <color name="precision_amber_border_focus">#92400e</color>
+    <color name="precision_mono_accent_primary">#09090b</color>
+    <color name="precision_mono_accent_hover">#27272a</color>
+    <color name="precision_mono_accent_text">#09090b</color>
+    <color name="precision_mono_text_on_accent">#fafafa</color>
+    <color name="precision_mono_border_focus">#09090b</color>
+</resources>

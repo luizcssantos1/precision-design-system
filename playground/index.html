@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR" class="precision-ui" data-theme="dark" data-accent="blue" data-density="comfortable">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precision Design System — Playground</title>
+<link rel="stylesheet" href="../platforms/web/tokens.css">
+<link rel="stylesheet" href="../platforms/web/base.css">
+<link rel="stylesheet" href="../platforms/web/components.css">
+<link rel="stylesheet" href="./playground.css">
+<script type="module" src="./playground.js"></script>
+</head>
+<body>
+<main class="container stack">
+<header class="hero">
+  <div class="cluster"><span class="eyebrow">PRECISION / DESIGN SYSTEM</span><span class="badge">v0.1.0</span></div>
+  <h1>Clareza em cada interface.</h1>
+  <p class="text-secondary">Craft Dark · Swiss Clean · Modular Bento &amp; Telemetry</p>
+  <a href="https://github.com/luizcssantos1/precision-design-system">Código e documentação</a>
+</header>
+<section class="surface-card stack" aria-labelledby="customize">
+  <h2 id="customize">Personalize o ambiente</h2>
+  <div class="bento-grid">
+    <div class="field"><label for="theme">Tema</label><select class="input" id="theme"><option value="dark">Craft Dark</option><option value="light">Swiss Clean</option></select></div>
+    <div class="field"><label for="accent">Accent</label><select class="input" id="accent"><option value="blue">Blue</option><option value="emerald">Emerald</option><option value="amber">Amber</option><option value="mono">Mono</option></select></div>
+    <div class="field"><label for="density">Densidade</label><select class="input" id="density"><option value="comfortable">Confortável</option><option value="compact">Compacta</option><option value="mobile">Mobile</option></select></div>
+  </div>
+  <div id="swatches" class="swatches" aria-label="Paleta atual"></div>
+</section>
+<section class="stack" aria-labelledby="telemetry">
+  <div class="cluster"><h2 id="telemetry">Telemetry</h2><span class="badge badge--info">Dados demonstrativos</span></div>
+  <div class="bento-grid">
+    <article class="surface-card stack"><div class="text-secondary">Requests</div><div class="metric">12,480</div><div class="text-xs"><span class="badge badge--success">+12,4%</span></div></article>
+    <article class="surface-card stack"><div class="text-secondary">Latência</div><div class="metric">124 ms</div><div class="text-xs text-muted">Últimas 24 horas</div></article>
+    <article class="surface-card stack"><div class="text-secondary">Sucesso</div><div class="metric">99,8%</div><div class="text-xs"><span class="badge badge--success">Operacional</span></div></article>
+    <article class="surface-card stack"><div class="text-secondary">Erros</div><div class="metric">24</div><div class="text-xs"><span class="badge badge--warning">Atenção</span></div></article>
+  </div>
+</section>
+<section class="bento-grid" aria-label="Componentes">
+  <article class="surface-card stack">
+    <h2>Controles</h2>
+    <div class="cluster"><button type="button" class="button button--primary" id="primary">Ação primária</button><button type="button" class="button" id="secondary">Secundária</button><button type="button" class="button button--ghost" id="ghost">Ghost</button><button type="button" class="button button--danger" id="danger">Danger</button><button type="button" class="button" disabled>Desabilitado</button></div>
+    <p class="text-secondary" id="button-feedback" role="status">Experimente os controles.</p>
+    <div class="field"><label for="workspace">Workspace</label><input id="workspace" class="input" placeholder="Nome do workspace"></div>
+    <div class="field"><label for="email">E-mail (exemplo de erro)</label><input class="input" id="email" type="email" aria-invalid="true" aria-describedby="email-error" value="invalido"><span class="text-xs field-error" id="email-error">Insira um endereço válido.</span></div>
+    <div class="cluster"><span class="badge badge--success">Sucesso</span><span class="badge badge--warning">Alerta</span><span class="badge badge--danger">Erro</span><span class="badge badge--info">Info</span></div>
+  </article>
+  <article class="surface-card stack">
+    <h2>Estados de conteúdo</h2>
+    <div class="field"><label for="state">Estado</label><select id="state" class="input"><option value="ready">Carregado</option><option value="loading">Carregando</option><option value="empty">Vazio</option><option value="error">Erro</option></select></div>
+    <div id="state-content" class="stack" aria-live="polite"></div>
+  </article>
+</section>
+<section class="surface-card stack">
+  <h2>Activity log</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de atividades">
+    <table class="data-table"><caption class="sr-only">Atividades simuladas</caption><thead><tr><th scope="col">Evento</th><th scope="col">Horário</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><td>Build #42</td><td class="tabular-nums">14:32:08</td><td><span class="badge badge--success">Aprovado</span></td></tr><tr><td>API tests</td><td class="tabular-nums">14:31:42</td><td><span class="badge badge--success">Aprovado</span></td></tr><tr><td>Timeout</td><td class="tabular-nums">14:28:10</td><td><span class="badge badge--danger">Falhou</span></td></tr></tbody></table>
+  </div>
+</section>
+<footer class="text-muted text-xs">Precision Design System · MIT · Exemplo visual, não uma auditoria completa de acessibilidade.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+/* Scope this stylesheet to the application root. In a content script, load inside Shadow DOM. */
+.precision-ui {
+  color-scheme: dark;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  font-family: var(--font-sans);
+  font-size: var(--font-body);
+  line-height: var(--line-height-body);
+}
+.precision-ui[data-theme="light"], :host([data-theme="light"]) .precision-ui { color-scheme: light; }
+.precision-ui, .precision-ui *, .precision-ui *::before, .precision-ui *::after { box-sizing: border-box; }
+.precision-ui :where(h1,h2,h3) { margin: 0; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--line-height-heading); }
+.precision-ui h1 { font-size: var(--text-3xl); }
+.precision-ui h2 { font-size: var(--text-xl); }
+.precision-ui h3 { font-size: var(--text-lg); }
+.precision-ui :where(button,input,select,textarea) { font: inherit; }
+.precision-ui :where(a) { color: var(--accent-text); text-underline-offset: 0.2em; }
+.precision-ui :where(:focus-visible) { outline: 2px solid var(--border-focus); outline-offset: 3px; }
+.precision-ui .tabular-nums { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.precision-ui .text-secondary { color: var(--text-secondary); }
+.precision-ui .text-muted { color: var(--text-muted); }
+.precision-ui .text-xs { font-size: var(--text-xs); }
+.precision-ui .stack { display: grid; gap: var(--grid-gap); }
+.precision-ui .cluster { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.precision-ui .container { max-width: var(--content-max); margin-inline: auto; padding: var(--card-padding); }
+.precision-ui .bento-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 220px),1fr)); gap: var(--grid-gap); }
+@media (prefers-reduced-motion: reduce) {
+  .precision-ui, :host {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+  .precision-ui *, .precision-ui *::before, .precision-ui *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
