@@ -50,7 +50,7 @@
 .precision-ui .data-table :where(th,td) { padding: var(--space-3); border-bottom: 1px solid var(--border-subtle); text-align: start; }
 .precision-ui .data-table th { color: var(--text-secondary); font-weight: var(--weight-medium); }
 @media (pointer: coarse) {
-  .precision-ui :where(.button,.input) { min-height: var(--touch-target); }
+  .precision-ui .button, .precision-ui .input { min-height: var(--touch-target); }
 }
 @media (prefers-reduced-motion: reduce) {
   .precision-ui .button:active:not(:disabled) { transform: none; }
