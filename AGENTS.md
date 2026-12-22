@@ -8,3 +8,5 @@
 - Prefer native dp/sp and controls on Android. Do not change app behavior or storage as part of styling.
 - Add tests for new tokens, themes and supported states. Document limitations and exceptions. Pin consumed versions; do not silently change every project when this repository changes.
 - Avoid dependencies unless justified; no external font or script requests by default.
+
+- For web UI changes, install QA dev dependencies and run npm run build and npm run test:browser. Compare PR-base screenshots; document and review intentional visual diffs. See docs/qa.md.

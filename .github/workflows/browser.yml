@@ -1,0 +1,51 @@
+name: Design System - Browser QA
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install QA dependencies
+        run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - name: Checkout trusted PR baseline
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: visual-base
+          persist-credentials: false
+      - name: Capture visual baseline from PR base
+        if: github.event_name == 'pull_request'
+        env:
+          PLAYGROUND_ROOT: visual-base
+        run: npm run test:visual -- --update-snapshots
+      - name: Browser QA and visual comparison (PR)
+        if: github.event_name == 'pull_request'
+        run: npm run test:browser
+      - name: Browser QA and reference screenshots (main / manual / release)
+        if: github.event_name != 'pull_request'
+        run: npm run test:browser -- --update-snapshots
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: browser-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+            browser/__screenshots__/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,80 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { readFile } from 'node:fs/promises';
+const tokens=JSON.parse(await readFile(new URL('../tokens/design.json',import.meta.url),'utf8'));
+const themes=['dark','light'];
+const accents=['blue','emerald','amber','mono'];
+const densities=['comfortable','compact','mobile'];
+async function setup(page, theme, accent, density){
+  await page.goto('/playground/');
+  await page.locator('#theme').selectOption(theme);
+  await page.locator('#accent').selectOption(accent);
+  await page.locator('#density').selectOption(density);
+  await expect(page.locator('html')).toHaveAttribute('data-theme',theme);
+  await expect(page.locator('html')).toHaveAttribute('data-accent',accent);
+  await expect(page.locator('html')).toHaveAttribute('data-density',density);
+  await expect(page.locator('#swatches .swatch')).toHaveCount(10);
+  await page.evaluate(()=>document.fonts.ready);
+}
+for(const theme of themes) for(const accent of accents) for(const density of densities){
+  test(theme+' / '+accent+' / '+density+' | tokens, layout and accessibility',async({page},info)=>{
+    await setup(page,theme,accent,density);
+    const actual=await page.evaluate(()=>{
+      const styles=getComputedStyle(document.documentElement);
+      const button=document.querySelector('#primary');
+      return {
+        bg:styles.getPropertyValue('--bg-canvas').trim(),
+        accent:styles.getPropertyValue('--accent-primary').trim(),
+        density:styles.getPropertyValue('--control-height').trim(),
+        touch:matchMedia('(pointer: coarse)').matches,
+        height:button.getBoundingClientRect().height,
+        overflow:document.documentElement.scrollWidth>window.innerWidth+1
+      };
+    });
+    expect(actual.bg).toBe(tokens.themes[theme]['bg-canvas']);
+    expect(actual.accent).toBe(tokens.accents[accent][theme]['accent-primary']);
+    expect(actual.density).toBe(tokens.densities[density]['control-height']);
+    expect(actual.height).toBeGreaterThanOrEqual(parseInt(tokens.densities[density][actual.touch?'touch-target':'control-height'],10));
+    expect(actual.overflow).toBe(false);
+    const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    await info.attach('axe-results',{body:JSON.stringify(results,null,2),contentType:'application/json'});
+    expect(results.violations.map(v=>({id:v.id,impact:v.impact,nodes:v.nodes.map(n=>n.target)}))).toEqual([]);
+  });
+}
+test('buttons and loading / empty / error / ready transitions',async({page})=>{
+  await page.goto('/playground/');
+  for(const id of ['primary','secondary','ghost','danger']){
+    await page.locator('#'+id).click();
+    await expect(page.locator('#button-feedback')).toContainText('Ação demonstrativa');
+  }
+  await expect(page.getByRole('button',{name:'Desabilitado'})).toBeDisabled();
+  await page.locator('#state').selectOption('loading');
+  await expect(page.locator('#state-content')).toHaveAttribute('aria-busy','true');
+  await expect(page.locator('#state-content .skeleton')).toHaveCount(3);
+  await page.locator('#state').selectOption('empty');
+  await page.getByRole('button',{name:'Criar exemplo'}).click();
+  await expect(page.locator('#state-content')).toContainText('3 registros');
+  await expect(page.locator('#state')).toBeFocused();
+  await page.locator('#state').selectOption('error');
+  await expect(page.locator('#state-content')).toContainText('Não foi possível');
+  await page.getByRole('button',{name:'Tentar novamente'}).click();
+  await expect(page.locator('#state-content')).toContainText('3 registros');
+});
+test('keyboard focus and reduced motion',async({page})=>{
+  await page.goto('/playground/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Código e documentação'})).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#theme')).toBeFocused();
+  expect(await page.locator('#theme').evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
+  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--duration-fast').trim())).toBe('0ms');
+});
+for(const theme of themes) for(const accent of accents){
+  test('@visual '+theme+' '+accent,async({page},info)=>{
+    await setup(page,theme,accent,info.project.name==='mobile'?'mobile':'comfortable');
+    await page.locator('h1').click({position:{x:5,y:5}});
+    await page.mouse.move(0,0);
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await expect(page).toHaveScreenshot(theme+'-'+accent+'.png',{fullPage:true});
+  });
+}

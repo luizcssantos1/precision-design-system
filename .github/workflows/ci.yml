@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: 'Publicar playground no GitHub Pages'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -23,8 +28,11 @@ jobs:
           node-version: '24'
       - run: npm run check
       - run: npm test
-  build:
+  browser:
     needs: tests
+    uses: ./.github/workflows/browser.yml
+  build:
+    needs: [tests, browser]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -41,3 +49,27 @@ jobs:
           path: dist/
           if-no-files-found: error
           retention-days: 14
+  pages:
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' && inputs.publish_pages || github.event_name == 'push' && vars.PRECISION_PAGES == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: precision-design-system-${{ github.run_number }}
+          path: site
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site/
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

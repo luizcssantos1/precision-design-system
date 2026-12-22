@@ -8,4 +8,4 @@ Use border-control em controles cuja delimitação é necessária. border-subtle
 
 Mantenha rótulos de campos, nome acessível de ícones, ordem de tabulação, gerenciamento de foco em diálogos, leitores de tela, zoom/reflow, alvos de toque, modos de alto contraste e movimento reduzido. Valide manualmente combinações translúcidas e gráficos, estados reais de interação e sobreposições. Para Android, TalkBack, fonte ampliada e área mínima recomendada 48dp. Não usar o tamanho visual de um ícone como área clicável.
 
-O CI v0.1 usa verificações matemáticas de contraste e integridade dos arquivos gerados. Testes browser/axe, screenshots e auditoria completa ficam para versões futuras.
+O CI v0.1 combina verificações matemáticas de contraste e integridade dos arquivos gerados com testes Chromium e Axe para as combinações de tema, accent e densidade. Capturas e comparação de PRs estão descritas em qa.md. A auditoria completa continua fora do escopo.

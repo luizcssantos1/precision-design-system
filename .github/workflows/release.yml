@@ -8,7 +8,10 @@ concurrency:
   group: precision-release-${{ github.ref }}
   cancel-in-progress: false
 jobs:
+  browser:
+    uses: ./.github/workflows/browser.yml
   build:
+    needs: browser
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
