@@ -67,7 +67,14 @@ test('keyboard focus and reduced motion',async({page})=>{
   await page.keyboard.press('Tab');
   await expect(page.locator('#theme')).toBeFocused();
   expect(await page.locator('#theme').evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
-  expect(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--duration-fast').trim())).toBe('0ms');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true);
+  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--duration-fast').trim())).toBe('0ms');
+  expect(await page.locator('#primary').evaluate(el=>getComputedStyle(el).transitionDuration.split(',').every(v=>parseFloat(v)===0))).toBe(true);
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  expect(await page.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(false);
+  await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--duration-fast').trim())).toBe(tokens.common['duration-fast']);
+
 });
 for(const theme of themes) for(const accent of accents){
   test('@visual '+theme+' '+accent,async({page},info)=>{
