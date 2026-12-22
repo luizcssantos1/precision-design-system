@@ -25,6 +25,7 @@
     <dimen name="precision_text_3xl">32sp</dimen>
     <dimen name="precision_text_4xl">40sp</dimen>
     <dimen name="precision_touch_target">48dp</dimen>
+    <dimen name="precision_mobile_control_height">48dp</dimen>
     <dimen name="precision_mobile_card_padding">16dp</dimen>
     <dimen name="precision_mobile_grid_gap">12dp</dimen>
 </resources>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR" class="precision-ui" data-theme="dark" data-accent="blue" data-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Precision Starter — Web App</title>
+  <!-- Em produção, aponte para cópias versionadas de platforms/web/ no seu projeto. -->
+  <link rel="stylesheet" href="../../platforms/web/tokens.css">
+  <link rel="stylesheet" href="../../platforms/web/base.css">
+  <link rel="stylesheet" href="../../platforms/web/components.css">
+  <link rel="stylesheet" href="./app.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
+
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="cluster">
+        <span class="font-mono text-xs text-secondary">PRECISION / STARTER</span>
+        <span class="badge badge--info">v0.1.0</span>
+      </div>
+      <div class="cluster">
+        <button type="button" class="button button--ghost" id="toggle-theme" aria-pressed="false">
+          Alternar para Swiss Clean
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container stack">
+    <section class="stack" aria-labelledby="overview-title">
+      <div class="cluster">
+        <h1 id="overview-title">Visão geral</h1>
+        <span class="badge badge--success">Operacional</span>
+      </div>
+      <p class="text-secondary">Template mínimo sem framework, usando tokens semânticos e grade de 4px.</p>
+
+      <div class="bento-grid">
+        <article class="surface-card stack">
+          <span class="text-secondary">Requisições / min</span>
+          <span class="metric">1.420</span>
+          <span class="text-xs text-muted">Últimos 15 minutos</span>
+        </article>
+        <article class="surface-card stack">
+          <span class="text-secondary">Latência P95</span>
+          <span class="metric">86 ms</span>
+          <span class="text-xs"><span class="badge badge--success">Dentro da meta</span></span>
+        </article>
+        <article class="surface-card stack">
+          <span class="text-secondary">Taxa de erro</span>
+          <span class="metric">0,12%</span>
+          <span class="text-xs"><span class="badge badge--warning">Monitorar</span></span>
+        </article>
+      </div>
+    </section>
+
+    <section class="surface-card stack" aria-labelledby="form-title">
+      <h2 id="form-title">Novo alerta</h2>
+      <form id="alert-form" class="stack" novalidate>
+        <div class="field">
+          <label for="service-name">Serviço</label>
+          <input
+            id="service-name"
+            name="service"
+            class="input"
+            required
+            placeholder="ex.: api-pagamentos"
+            aria-describedby="service-error"
+          >
+          <span id="service-error" class="field-error" hidden>Informe o nome do serviço.</span>
+        </div>
+
+        <div class="cluster">
+          <button type="submit" class="button button--primary">Salvar alerta</button>
+          <button type="reset" class="button">Limpar</button>
+        </div>
+
+        <p id="form-status" class="text-secondary" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="container text-xs text-muted">
+    Precision Design System · Substitua os dados demonstrativos antes de publicar.
+  </footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/precision_bg_canvas"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/precision_mobile_card_padding">
+
+        <TextView
+            android:id="@+id/precision_title"
+            style="@style/Widget.Precision.Text.Heading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Precision Telemetry" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/precision_space_1"
+            android:text="Valores demonstrativos com recursos nativos dp/sp."
+            android:textColor="@color/precision_text_secondary"
+            android:textSize="@dimen/precision_text_sm" />
+
+        <LinearLayout
+            style="@style/Widget.Precision.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/precision_mobile_grid_gap"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Latência média"
+                android:textColor="@color/precision_text_secondary"
+                android:textSize="@dimen/precision_text_sm" />
+
+            <TextView
+                android:id="@+id/precision_metric_value"
+                style="@style/Widget.Precision.Text.Metric"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/precision_space_2"
+                android:text="124 ms" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/precision_space_2"
+                android:background="@color/precision_status_success_bg"
+                android:paddingStart="@dimen/precision_space_2"
+                android:paddingTop="@dimen/precision_space_1"
+                android:paddingEnd="@dimen/precision_space_2"
+                android:paddingBottom="@dimen/precision_space_1"
+                android:text="Operacional"
+                android:textColor="@color/precision_status_success"
+                android:textSize="@dimen/precision_text_xs" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/precision_primary_action"
+            style="@style/Widget.Precision.Button.Primary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/precision_space_4"
+            android:minHeight="@dimen/precision_mobile_control_height"
+            android:text="Atualizar leitura" />
+
+    </LinearLayout>
+</ScrollView>
