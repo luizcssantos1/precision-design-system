@@ -2,7 +2,7 @@
 
 Meta: WCAG 2.2 AA para interfaces web, com práticas nativas Android. Referência: https://www.w3.org/TR/WCAG22/
 
-O teste automático de tokens verifica 4.5:1 para texto normal em superfícies opacas, texto sobre accent (inclusive hover), estados semânticos e badges; 3:1 para foco e bordas de controles contra superfícies. Não confundir aprovação de tokens com conformidade de toda a aplicação.
+O teste automático de tokens verifica 4.5:1 para texto normal em superfícies opacas, texto sobre accent (inclusive hover), estados semânticos, hover de botão danger e badges; 3:1 para foco, bordas de controles e contraste gráfico de `accent-primary` contra superfícies. Não confundir aprovação de tokens com conformidade de toda a aplicação.
 
 Use border-control em controles cuja delimitação é necessária. border-subtle é decorativa. O foco usa outline opaco com offset, não apenas uma sombra translúcida. Accent-text e accent-primary são papéis distintos. Nunca sinalize sucesso ou erro exclusivamente com cor.
 

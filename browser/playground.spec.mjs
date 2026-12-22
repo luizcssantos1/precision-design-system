@@ -76,6 +76,49 @@ test('keyboard focus and reduced motion',async({page})=>{
   await expect.poll(()=>page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--duration-fast').trim())).toBe(tokens.common['duration-fast']);
 
 });
+test('nested dark theme override and button hover states',async({page})=>{
+  await setup(page,'light','emerald','comfortable');
+  const nested=await page.evaluate(()=>{
+    const probe=document.createElement('div');
+    probe.dataset.theme='dark';
+    probe.dataset.accent='amber';
+    document.body.append(probe);
+    const style=getComputedStyle(probe);
+    const res={
+      bg:style.getPropertyValue('--bg-canvas').trim(),
+      accent:style.getPropertyValue('--accent-primary').trim(),
+      colorScheme:style.colorScheme
+    };
+    probe.remove();
+    return res;
+  });
+  expect(nested.bg).toBe(tokens.themes.dark['bg-canvas']);
+  expect(nested.accent).toBe(tokens.accents.amber.dark['accent-primary']);
+  expect(nested.colorScheme).toBe('dark');
+  await page.locator('#primary').hover();
+  await expect.poll(async()=>{
+    return await page.locator('#primary').evaluate(el=>{
+      const s=getComputedStyle(el);
+      const probe=document.createElement('span');
+      probe.style.backgroundColor='var(--accent-hover)';
+      el.parentElement.append(probe);
+      const expected=getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return s.backgroundColor===expected&&s.borderTopColor===expected;
+    });
+  }).toBe(true);
+  await page.locator('#danger').hover();
+  await expect.poll(async()=>{
+    return await page.locator('#danger').evaluate(el=>{
+      const probe=document.createElement('span');
+      probe.style.backgroundColor='var(--status-danger-hover-bg)';
+      el.parentElement.append(probe);
+      const expected=getComputedStyle(probe).backgroundColor;
+      probe.remove();
+      return getComputedStyle(el).backgroundColor===expected;
+    });
+  }).toBe(true);
+});
 for(const theme of themes) for(const accent of accents){
   test('@visual '+theme+' '+accent,async({page},info)=>{
     await setup(page,theme,accent,info.project.name==='mobile'?'mobile':'comfortable');

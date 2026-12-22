@@ -12,9 +12,11 @@ export function audit(d){
     const v=a[theme];
     add(theme+" "+name+" link on "+bg,v["accent-text"],t[bg],4.5);
     add(theme+" "+name+" focus on "+bg,v["border-focus"],t[bg],3);
+    add(theme+" "+name+" accent-primary on "+bg,v["accent-primary"],t[bg],3);
    }
   }
   for(const status of ["success","warning","danger","info"])add(theme+" "+status+" badge",t["status-"+status],t["status-"+status+"-bg"],4.5);
+  add(theme+" danger button hover",t["status-danger"],t["status-danger-hover-bg"],4.5);
   for(const [name,a] of Object.entries(d.accents))for(const k of ["accent-primary","accent-hover"])add(theme+" "+name+" "+k,a[theme]["text-on-accent"],a[theme][k],4.5);
  }
  return results;

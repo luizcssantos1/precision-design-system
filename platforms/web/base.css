@@ -7,7 +7,11 @@
   font-size: var(--font-body);
   line-height: var(--line-height-body);
 }
-.precision-ui[data-theme="light"] { color-scheme: light; }
+.precision-ui[data-theme="dark"],
+.precision-ui [data-theme="dark"],
+:host([data-theme="dark"]) .precision-ui { color-scheme: dark; }
+.precision-ui[data-theme="light"],
+.precision-ui [data-theme="light"],
 :host([data-theme="light"]) .precision-ui { color-scheme: light; }
 .precision-ui, .precision-ui *, .precision-ui *::before, .precision-ui *::after { box-sizing: border-box; }
 .precision-ui :where(h1,h2,h3) { margin: 0; font-weight: var(--weight-semibold); letter-spacing: var(--tracking-tight); line-height: var(--line-height-heading); }
@@ -17,7 +21,9 @@
 .precision-ui :where(button,input,select,textarea) { font: inherit; }
 .precision-ui :where(a) { color: var(--accent-text); text-underline-offset: 0.2em; }
 .precision-ui :where(:focus-visible) { outline: 2px solid var(--border-focus); outline-offset: 3px; }
-.precision-ui .tabular-nums { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.precision-ui .tabular-nums { font-variant-numeric: tabular-nums; }
+.precision-ui .font-mono { font-family: var(--font-mono); }
+.precision-ui .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .precision-ui .text-secondary { color: var(--text-secondary); }
 .precision-ui .text-muted { color: var(--text-muted); }
 .precision-ui .text-xs { font-size: var(--text-xs); }
