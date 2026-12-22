@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Página de terceiros — Demo Shadow DOM</title>
+  <!-- Simula uma página visitada com estilos globais agressivos -->
+  <style>
+    body {
+      margin: 24px;
+      background: #fffbeb;
+      color: #1f2937;
+      font-family: Georgia, serif;
+    }
+    button {
+      background: #dc2626 !important;
+      color: #ffffff !important;
+      border: 3px dashed #111827 !important;
+      border-radius: 0 !important;
+      padding: 10px 14px;
+      font-family: Georgia, serif;
+      cursor: pointer;
+    }
+    h1, h2 {
+      color: #7c2d12;
+      font-family: Georgia, serif;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Página visitada (host)</h1>
+    <p>Este botão pertence à página original e não deve ser afetado pelo Precision Design System.</p>
+    <button type="button" id="host-button">Reabrir overlay Precision</button>
+  </main>
+
+  <script type="module">
+    import { mountPrecisionOverlay } from './overlay.js';
+
+    const open = () => mountPrecisionOverlay({
+      theme: 'dark',
+      accent: 'emerald',
+      density: 'compact',
+      title: 'Extensão Precision'
+    });
+
+    document.getElementById('host-button').addEventListener('click', open);
+    open();
+  </script>
+</body>
+</html>
