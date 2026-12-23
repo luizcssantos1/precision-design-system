@@ -110,3 +110,24 @@ test('Android starter template only references generated precision_* resources',
     }
   }
 });
+
+test('Version is synchronized across package, tokens, guides, playground, template, README, and CHANGELOG', async () => {
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const v = pkg.version;
+  assert.match(v, /^\d+\.\d+\.\d+$/);
+  assert.equal(design.version, v);
+
+  const checks = [
+    ['CHANGELOG.md', new RegExp('^## ' + v.replaceAll('.', '\\.') + '$', 'm')],
+    ['README.md', new RegExp('\\*\\*v' + v.replaceAll('.', '\\.') + '\\b')],
+    ['docs/design-guide.md', new RegExp('^# Precision Minimalism — Design Guide v' + v.replaceAll('.', '\\.') + '$', 'm')],
+    ['docs/design-guide.en.md', new RegExp('^# Precision Minimalism — Design Guide v' + v.replaceAll('.', '\\.') + '$', 'm')],
+    ['playground/index.html', new RegExp('>v' + v.replaceAll('.', '\\.') + '<')],
+    ['templates/web-app/index.html', new RegExp('>v' + v.replaceAll('.', '\\.') + '<')]
+  ];
+
+  for (const [file, pattern] of checks) {
+    const content = await readFile(new URL('../' + file, import.meta.url), 'utf8');
+    assert.match(content, pattern, file + ' is missing version ' + v);
+  }
+});
