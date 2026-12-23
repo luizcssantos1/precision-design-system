@@ -1,4 +1,4 @@
-# Precision Minimalism — Design Guide v0.1.0
+# Precision Minimalism — Design Guide v0.2.0
 
 Baseado no guia e nos tokens originais propostos para nossos projetos. Este documento revisa e consolida as diretrizes; a fonte normativa dos valores é tokens/design.json.
 

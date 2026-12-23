@@ -3,12 +3,12 @@
 ## Execução local
 Requer Node 22+ e Python 3. As ferramentas de QA são dependências de desenvolvimento, não fazem parte do CSS distribuído.
 
-    npm install
+    npm ci
     npx playwright install chromium
     npm run build
     npm run test:browser -- --update-snapshots
 
-A pipeline instala versões diretas exatas, mas o lockfile de dependências transitivas ainda precisa ser gerado/commitado após a primeira instalação validada; até lá a instalação não é inteiramente reproduzível.
+As versões exatas (incluindo dependências transitivas) ficam travadas em `package-lock.json` e são instaladas com `npm ci` no CI para garantir reprodutibilidade.
 
 ## Cobertura
 - 2 temas × 4 accents × 3 densidades × 2 perfis de viewport (desktop e mobile em Chromium): 48 casos com CSS computado, overflow horizontal, tamanho de controle e Axe (regras WCAG A/AA selecionadas).

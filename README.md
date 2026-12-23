@@ -5,7 +5,9 @@
 
 A framework-agnostic, cross-platform design foundation focused on Precision Minimalism, accessibility and developer experience.
 
-**v0.1.0 — Foundation / primeira versão.** Craft Dark, Swiss Clean and Modular Bento & Telemetry. Uma identidade visual compartilhada para dashboards, extensões, portfólios e Android. Sem dependências externas no núcleo.
+**v0.2.0 — Foundation & Starters.** Craft Dark, Swiss Clean and Modular Bento & Telemetry. Uma identidade visual compartilhada para dashboards, extensões, portfólios e Android. Sem dependências externas no núcleo.
+
+Live playground (GitHub Pages): https://luizcssantos1.github.io/precision-design-system/
 
 ## Quick start
 
@@ -28,23 +30,24 @@ Copy the three files under platforms/web/ (tokens.css, base.css, components.css)
       data-accent="blue" data-density="comfortable">
 ```
 
-For extension content scripts, use tokens-shadow.css and load styles inside a ShadowRoot. For Android, use generated resources under platforms/android/res; they follow the Android day/night configuration. See [integration guide](docs/integration.md).
+For extension content scripts, use tokens-shadow.css and load styles inside a ShadowRoot. For Android, use generated resources under platforms/android/res; they follow the Android day/night configuration. See [integration guide](docs/integration.md) and [starter templates](templates/README.md).
 
 ## Source of truth
 
 - [Design guide — PT-BR](docs/design-guide.md) · [English](docs/design-guide.en.md)
 - [Canonical tokens](tokens/design.json) · [Accessibility](docs/accessibility.md)
-- [Integration](docs/integration.md) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
+- [Integration](docs/integration.md) · [Templates](templates/README.md) · [Agent instructions](AGENTS.md) · [Changelog](CHANGELOG.md)
 
-Edit tokens/design.json, run npm run generate and commit the generated CSS/XML. npm run check detects stale outputs. The initial tests verify token contrast, theme/variant consistency, spacing and generated files. npm run build creates dist/ with web/Android resources, docs, templates and playground.
+Edit tokens/design.json, run npm run generate and commit the generated CSS/XML. npm run check detects stale outputs. The automated tests verify token contrast, theme/variant consistency, spacing, version alignment, template references and generated files. npm run build creates dist/ with web/Android resources, docs, templates and playground.
 
 ## CI/CD
-Push and pull request to main trigger token tests followed by a distributable build artifact. A version tag (vX.Y.Z) triggers a separate release workflow with the same tests and build, checks the package version and publishes a versioned tarball plus SHA-256. No registry publication or secrets required. Create the first tag only after CI passes. Browser QA is required for distribution and releases. GitHub Pages publication is opt-in: choose GitHub Actions in Settings → Pages, then run CI with publish_pages enabled; set repository variable PRECISION_PAGES=true for automatic deploys. See [Browser QA and Pages](docs/qa.md).
+Push and pull request to main trigger token tests, Chromium/Axe Browser QA and a distributable build artifact. A version tag (vX.Y.Z) triggers a separate release workflow with the same tests and build, checks the package version and publishes a versioned tarball plus SHA-256. No registry publication or secrets required. Create a release tag only after CI passes on main. Browser QA is required for distribution and releases. GitHub Pages publication is opt-in: choose GitHub Actions in Settings → Pages, then run CI with publish_pages enabled; set repository variable PRECISION_PAGES=true for automatic deploys. See [Browser QA and Pages](docs/qa.md).
 
 ## Roadmap
 - v0.1: canonical tokens, guide, basic CSS components, native resource exports, CI and local playground.
-- Next: richer accessible components, framework-free starter templates, validate public Pages and browser QA, Android integration examples and adoption by individual projects.
-- v1: stable versioned contracts and migration guide.
+- v0.2: nested dark/light selectors, Android `#AARRGGBB` translucent colors and dynamic mobile `dimens.xml`, starter templates (Web App, Shadow DOM extension, Android XML), live GitHub Pages and reproducible QA lockfile.
+- Next: richer accessible components (`feedback` variants, checkbox/radio/switch, tabs, `<dialog>`), translucent contrast checks, token reference page and Android interaction states.
+- v1: stable versioned contracts, final CSS token naming/prefix policy and migration guide.
 
 The contrast checks are not full WCAG conformance; browser interaction, visual and native Android validation are still required. No consumer project is modified automatically.
 

@@ -1,4 +1,4 @@
-# Precision Minimalism — Design Guide v0.1.0
+# Precision Minimalism — Design Guide v0.2.0
 
 Framework-independent visual foundation: Craft Dark, Swiss Clean and Modular Bento & Telemetry. The Portuguese guide is the detailed reference; tokens/design.json is the canonical source of values.
 
