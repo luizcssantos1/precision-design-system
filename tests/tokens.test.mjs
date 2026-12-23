@@ -192,3 +192,13 @@ test('Version is synchronized across package, tokens, guides, playground, templa
     assert.match(content, pattern, file + ' is missing version ' + v);
   }
 });
+
+test('renderTokensPage renders all theme tokens and passing contrast audit rows', async () => {
+  const { renderTokensPage } = await import('../scripts/tokens-page.mjs');
+  const html = renderTokensPage(design);
+  assert.match(html, new RegExp('v' + design.version.replaceAll('.', '\\.')));
+  assert.match(html, /--bg-canvas/);
+  assert.match(html, /--status-danger-hover-bg/);
+  assert.match(html, /precision_border_subtle/);
+  assert.doesNotMatch(html, />FAIL</);
+});
