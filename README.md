@@ -7,7 +7,7 @@ A framework-agnostic, cross-platform design foundation focused on Precision Mini
 
 **v0.2.0 — Foundation & Starters.** Craft Dark, Swiss Clean and Modular Bento & Telemetry. Uma identidade visual compartilhada para dashboards, extensões, portfólios e Android. Sem dependências externas no núcleo.
 
-Live playground (GitHub Pages): https://luizcssantos1.github.io/precision-design-system/
+Live playground (GitHub Pages): https://luizcssantos1.github.io/precision-design-system/ · [Token reference](https://luizcssantos1.github.io/precision-design-system/tokens.html)
 
 ## Quick start
 

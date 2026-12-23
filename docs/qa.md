@@ -12,9 +12,10 @@ As versões exatas (incluindo dependências transitivas) ficam travadas em `pack
 
 ## Cobertura
 - 2 temas × 4 accents × 3 densidades × 2 perfis de viewport (desktop e mobile em Chromium): 48 casos com CSS computado, overflow horizontal, tamanho de controle e Axe (regras WCAG A/AA selecionadas).
-- Interações, estados assíncronos, foco por teclado e reduced motion nos dois perfis.
-- 16 screenshots: 2 temas × 4 accents × 2 perfis, com tolerância de 0,1% de pixels.
-- PR: o runner captura a referência a partir do commit-base do PR, com o mesmo navegador e ambiente, depois compara a versão em análise. A mudança visual intencional requer revisão dos diffs e aprovação humana; não atualize a referência silenciosamente. A checagem não foi configurada como proteção obrigatória de branch.
+- Interações (botões, checkbox/radio, switch, abas por teclado, `<dialog>` nativo com Axe aberto e retorno de foco), estados assíncronos, foco por teclado, `prefers-reduced-motion`, `forced-colors: active` e reflow em 320px (WCAG 1.4.10).
+- Templates (`templates/web-app/` e isolamento Shadow DOM em `templates/extension-shadow-dom/demo.html`) e página gerada de referência de tokens (`/tokens.html`).
+- 20 screenshots `@visual`: 16 do playground (2 temas × 4 accents × 2 perfis) + 4 dos templates (Web App e Shadow DOM × 2 perfis), com tolerância de 0,1% de pixels.
+- PR: os testes funcionais, Axe, reflow e `forced-colors` rodam primeiro de forma estrita (falha bloqueia o `build`). Em seguida, o runner captura a referência `@visual` a partir do commit-base do PR e compara com a versão em análise; quando há diferença visual, gera aviso, resumo no workflow e artefato para revisão humana sem pular o `build`.
 - Push, manual e tag: capturas de referência da versão corrente, sem alegar comparação histórica. Os relatórios e imagens ficam em Artifacts durante 14 dias.
 - Não representa certificação WCAG, suporte a todos os browsers nem testes de hardware Android.
 

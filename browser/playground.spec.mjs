@@ -65,6 +65,8 @@ test('keyboard focus and reduced motion',async({page})=>{
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link',{name:'Código e documentação'})).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Referência de tokens'})).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.locator('#theme')).toBeFocused();
   expect(await page.locator('#theme').evaluate(e=>getComputedStyle(e).outlineStyle)).toBe('solid');
   await page.emulateMedia({reducedMotion:'reduce'});
@@ -172,6 +174,52 @@ test('choices, switch, keyboard tabs, and native dialog accessibility',async({pa
   await expect(page.locator('#demo-dialog')).toBeHidden();
   await expect(page.locator('#dialog-feedback')).toContainText('confirmada');
   await expect(openBtn).toBeFocused();
+});
+test('320px reflow (WCAG 1.4.10) has no horizontal overflow on playground, templates, and tokens page',async({page})=>{
+  await page.setViewportSize({width:320,height:640});
+  for(const path of ['/playground/','/tokens.html','/templates/web-app/']){
+    await page.goto(path);
+    await page.evaluate(()=>document.fonts.ready);
+    const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1);
+    expect(overflow,path+' overflowed horizontally at 320px').toBe(false);
+    const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+    expect(axe.violations.map(v=>({id:v.id,impact:v.impact})),path+' axe violations at 320px').toEqual([]);
+  }
+});
+test('forced-colors active mode preserves control outlines and native choice rendering',async({page})=>{
+  await page.emulateMedia({forcedColors:'active'});
+  await page.goto('/playground/');
+  expect(await page.evaluate(()=>matchMedia('(forced-colors: active)').matches)).toBe(true);
+  const styles=await page.evaluate(()=>{
+    const btn=getComputedStyle(document.querySelector('#primary'));
+    const checkbox=getComputedStyle(document.querySelector('#opt-telemetry'));
+    const activeTab=getComputedStyle(document.querySelector('#tab-overview'));
+    return {
+      btnBorderWidth:btn.borderTopWidth,
+      btnBorderStyle:btn.borderTopStyle,
+      checkboxAppearance:checkbox.appearance,
+      tabBorderStyle:activeTab.borderTopStyle
+    };
+  });
+  expect(styles.btnBorderStyle).toBe('solid');
+  expect(parseFloat(styles.btnBorderWidth)).toBeGreaterThanOrEqual(1);
+  expect(styles.checkboxAppearance).not.toBe('none');
+  expect(styles.tabBorderStyle).toBe('solid');
+  // OS Forced Colors overrides rendered colors to system Canvas/CanvasText, while getComputedStyle().color still reports author tokens.
+  const axe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).disableRules(['color-contrast']).analyze();
+  expect(axe.violations.map(v=>({id:v.id,impact:v.impact}))).toEqual([]);
+});
+test('token reference page (/tokens.html): dark/light toggle, audit table, and accessibility',async({page})=>{
+  await page.goto('/tokens.html');
+  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+  await expect(page.getByText('FAIL',{exact:true})).toHaveCount(0);
+  expect(await page.getByText('PASS',{exact:true}).count()).toBeGreaterThan(200);
+  const axeDark=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  expect(axeDark.violations.map(v=>({id:v.id,impact:v.impact}))).toEqual([]);
+  await page.locator('#toggle-theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme','light');
+  const axeLight=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  expect(axeLight.violations.map(v=>({id:v.id,impact:v.impact}))).toEqual([]);
 });
 for(const theme of themes) for(const accent of accents){
   test('@visual '+theme+' '+accent,async({page},info)=>{

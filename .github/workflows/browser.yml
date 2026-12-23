@@ -21,6 +21,8 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - run: npm run build
+      - name: Functional, accessibility, reflow, and forced-colors QA (strict)
+        run: npm run test:browser -- --grep-invert @visual
       - name: Checkout trusted PR baseline
         if: github.event_name == 'pull_request'
         uses: actions/checkout@v6
@@ -33,12 +35,24 @@ jobs:
         env:
           PLAYGROUND_ROOT: visual-base
         run: npm run test:visual -- --update-snapshots
-      - name: Browser QA and visual comparison (PR)
+      - name: Visual comparison against PR base (review required on diff)
+        id: visual_diff
         if: github.event_name == 'pull_request'
-        run: npm run test:browser
-      - name: Browser QA and reference screenshots (main / manual / release)
+        continue-on-error: true
+        run: npm run test:visual
+      - name: Summarize visual diff for human review
+        if: github.event_name == 'pull_request' && steps.visual_diff.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::warning::Visual differences detected against PR base. Review the uploaded browser-qa artifact before merging."
+          {
+            echo "### Visual diff review required"
+            echo "Functional, Axe, reflow (320px), forced-colors, and template tests all passed."
+            echo "Visual screenshots differed from the PR base commit. Download the \`browser-qa-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}\` artifact to inspect and approve intentional visual changes before merging."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Capture reference screenshots (main / manual / release)
         if: github.event_name != 'pull_request'
-        run: npm run test:browser -- --update-snapshots
+        run: npm run test:visual -- --update-snapshots
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v6

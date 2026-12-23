@@ -77,3 +77,24 @@ test('extension-shadow-dom template: style isolation, keyboard Escape and access
   await page.locator('#host-button').click();
   await expect(host).toBeVisible();
 });
+
+test('@visual template web-app', async ({ page }) => {
+  await page.goto('/templates/web-app/');
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page).toHaveScreenshot('template-web-app.png', { fullPage: true });
+});
+
+test('@visual template extension-shadow-dom', async ({ page }) => {
+  await page.goto('/templates/extension-shadow-dom/demo.html');
+  await expect(page.locator('#precision-extension-host')).toBeVisible();
+  await expect.poll(async () => {
+    return await page.evaluate(() => {
+      const btn = document.getElementById('precision-extension-host')?.shadowRoot?.getElementById('precision-action');
+      return btn ? getComputedStyle(btn).backgroundColor : null;
+    });
+  }).toBe('rgb(16, 185, 129)');
+  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(page).toHaveScreenshot('template-shadow-dom.png', { fullPage: true });
+});
