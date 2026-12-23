@@ -51,6 +51,63 @@
     <div id="state-content" class="stack" aria-live="polite"></div>
   </article>
 </section>
+<section class="bento-grid" aria-label="Seleção, navegação e diálogos">
+  <article class="surface-card stack">
+    <h2>Seleção e feedback</h2>
+    <fieldset class="choice-group">
+      <legend>Preferências</legend>
+      <label class="choice"><input type="checkbox" class="choice__input" id="opt-telemetry" checked><span>Coletar telemetria anônima</span></label>
+      <label class="choice"><input type="checkbox" class="choice__input" disabled><span>Recurso bloqueado</span></label>
+      <label class="switch"><input type="checkbox" role="switch" class="switch__input" id="opt-alerts" checked><span>Alertas em tempo real</span></label>
+    </fieldset>
+    <fieldset class="choice-group">
+      <legend>Ambiente</legend>
+      <div class="cluster">
+        <label class="choice"><input type="radio" name="env" value="prod" class="choice__input" checked><span>Produção</span></label>
+        <label class="choice"><input type="radio" name="env" value="stage" class="choice__input"><span>Homologação</span></label>
+      </div>
+    </fieldset>
+    <div class="stack">
+      <div class="feedback feedback--success"><strong>Sucesso:</strong> sincronização concluída.</div>
+      <div class="feedback feedback--warning"><strong>Atenção:</strong> latência acima da média.</div>
+      <div class="feedback feedback--info"><strong>Info:</strong> janela de manutenção às 02:00.</div>
+    </div>
+  </article>
+  <article class="surface-card stack">
+    <h2>Abas e diálogo</h2>
+    <div class="tabs" id="demo-tabs">
+      <div class="tab-list" role="tablist" aria-label="Seções de demonstração">
+        <button type="button" class="tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="panel-overview" tabindex="0">Resumo</button>
+        <button type="button" class="tab" role="tab" id="tab-tokens" aria-selected="false" aria-controls="panel-tokens" tabindex="-1">Tokens</button>
+        <button type="button" class="tab" role="tab" id="tab-a11y" aria-selected="false" aria-controls="panel-a11y" tabindex="-1">Acessibilidade</button>
+      </div>
+      <div id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tab-overview">
+        <p class="text-secondary">Navegue pelas abas com setas esquerda/direita, Home ou End.</p>
+      </div>
+      <div id="panel-tokens" class="tab-panel" role="tabpanel" aria-labelledby="tab-tokens" hidden>
+        <p class="text-secondary">Aba ativa usa <code class="font-mono">--accent-subtle</code>, <code class="font-mono">--accent-text</code> e indicador <code class="font-mono">--accent-primary</code>.</p>
+      </div>
+      <div id="panel-a11y" class="tab-panel" role="tabpanel" aria-labelledby="tab-a11y" hidden>
+        <p class="text-secondary">Contraste translúcido auditado automaticamente sobre todas as superfícies opacas.</p>
+      </div>
+    </div>
+    <div class="cluster">
+      <button type="button" class="button button--primary" id="open-dialog">Abrir diálogo</button>
+      <p class="text-secondary" id="dialog-feedback" role="status">Diálogo fechado.</p>
+    </div>
+  </article>
+</section>
+<dialog id="demo-dialog" class="dialog" aria-labelledby="demo-dialog-title">
+  <div class="dialog__header">
+    <h2 id="demo-dialog-title">Confirmar ação</h2>
+    <button type="button" class="button button--ghost" id="close-dialog-icon" aria-label="Fechar diálogo">Fechar</button>
+  </div>
+  <p class="dialog__body">Este modal usa o elemento nativo <code class="font-mono">&lt;dialog&gt;</code> com fechamento por Escape e retorno de foco ao acionador.</p>
+  <div class="dialog__actions">
+    <button type="button" class="button" id="cancel-dialog">Cancelar</button>
+    <button type="button" class="button button--primary" id="confirm-dialog">Confirmar</button>
+  </div>
+</dialog>
 <section class="surface-card stack">
   <h2>Activity log</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de atividades">

@@ -2,11 +2,72 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { design, generate, toAndroidColor } from '../scripts/generate.mjs';
-import { audit } from '../scripts/contrast.mjs';
+import { audit, compositeOver, contrastRatio } from '../scripts/contrast.mjs';
 
 for (const result of audit(design)) {
   test(result.name, () => assert.ok(result.ratio >= result.min, result.ratio.toFixed(2) + ' < ' + result.min));
 }
+
+test('design.json schema structure and token value formats are valid', () => {
+  assert.deepEqual(Object.keys(design).sort(), ['accents', 'common', 'densities', 'themes', 'version']);
+  assert.match(design.version, /^\d+\.\d+\.\d+$/);
+
+  const hex = /^#[0-9a-f]{6}$/i;
+  const rgba = /^rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0|1|0?\.\d+)\s*\)$/i;
+
+  for (const [k, v] of Object.entries(design.common)) {
+    if (k.startsWith('font-')) assert.ok(typeof v === 'string' && v.length > 0, k);
+    else if (k.startsWith('text-')) assert.match(v, /^\d+(\.\d+)?rem$/, k);
+    else if (k.startsWith('tracking-')) assert.match(v, /^-?\d+(\.\d+)?em$/, k);
+    else if (k.startsWith('line-height-')) assert.match(v, /^\d+(\.\d+)?$/, k);
+    else if (k.startsWith('weight-')) assert.match(v, /^[1-9]00$/, k);
+    else if (k.startsWith('space-') || k.startsWith('radius-') || k === 'content-max') assert.match(v, /^\d+px$/, k);
+    else if (k.startsWith('ease-')) assert.match(v, /^cubic-bezier\(/, k);
+    else if (k.startsWith('duration-')) assert.match(v, /^\d+ms$/, k);
+    else if (k.startsWith('z-')) assert.match(v, /^\d+$/, k);
+    else assert.fail('Unexpected common token key: ' + k);
+  }
+
+  assert.deepEqual(Object.keys(design.themes).sort(), ['dark', 'light']);
+  for (const [theme, tokens] of Object.entries(design.themes)) {
+    for (const [k, v] of Object.entries(tokens)) {
+      if (k === 'bg-glass' || k === 'border-subtle' || k === 'border-strong') assert.match(v, rgba, theme + '.' + k);
+      else if (k.startsWith('shadow-')) assert.ok(v === 'none' || v.includes('rgba('), theme + '.' + k);
+      else assert.match(v, hex, theme + '.' + k);
+    }
+  }
+
+  assert.ok(design.accents.blue, 'Default blue accent must exist');
+  for (const [name, variants] of Object.entries(design.accents)) {
+    assert.deepEqual(Object.keys(variants).sort(), ['dark', 'light'], name);
+    for (const theme of ['dark', 'light']) {
+      for (const [k, v] of Object.entries(variants[theme])) {
+        if (k === 'accent-subtle' || k === 'accent-border') assert.match(v, rgba, name + '.' + theme + '.' + k);
+        else assert.match(v, hex, name + '.' + theme + '.' + k);
+      }
+    }
+  }
+
+  assert.deepEqual(Object.keys(design.densities).sort(), ['comfortable', 'compact', 'mobile']);
+  for (const [name, values] of Object.entries(design.densities)) {
+    assert.deepEqual(
+      Object.keys(values).sort(),
+      ['card-padding', 'control-height', 'font-body', 'grid-gap', 'touch-target'],
+      name
+    );
+    for (const k of ['card-padding', 'grid-gap', 'control-height', 'touch-target']) {
+      assert.match(values[k], /^\d+px$/, name + '.' + k);
+    }
+    assert.match(values['font-body'], /^\d+(\.\d+)?rem$/, name + '.font-body');
+  }
+});
+
+test('compositeOver blends translucent rgba over opaque background', () => {
+  assert.deepEqual(compositeOver('rgba(255, 255, 255, 0.5)', '#000000'), [127.5, 127.5, 127.5, 1]);
+  assert.deepEqual(compositeOver('rgba(0, 0, 0, 0)', '#ffffff'), [255, 255, 255, 1]);
+  assert.ok(contrastRatio('#fafafa', compositeOver('rgba(17, 17, 20, 0.82)', '#09090b')) > 15);
+  assert.throws(() => compositeOver('rgba(0, 0, 0, 0.5)', 'rgba(255, 255, 255, 0.5)'));
+});
 
 test('Theme keys match', () =>
   assert.deepEqual(Object.keys(design.themes.dark).sort(), Object.keys(design.themes.light).sort()));
