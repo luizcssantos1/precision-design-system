@@ -41,7 +41,7 @@ jobs:
         run: npm run test:browser -- --update-snapshots
       - name: Upload reports
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: browser-qa-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
