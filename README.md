@@ -45,9 +45,9 @@ Push and pull request to main trigger token tests, Chromium/Axe Browser QA and a
 
 ## Roadmap
 - v0.1: canonical tokens, guide, basic CSS components, native resource exports, CI and local playground.
-- v0.2: nested dark/light selectors, Android `#AARRGGBB` translucent colors and dynamic mobile `dimens.xml`, starter templates (Web App, Shadow DOM extension, Android XML), live GitHub Pages and reproducible QA lockfile.
-- Next: richer accessible components (`feedback` variants, checkbox/radio/switch, tabs, `<dialog>`), translucent contrast checks, token reference page and Android interaction states.
-- v1: stable versioned contracts, final CSS token naming/prefix policy and migration guide.
+- v0.2: nested dark/light selectors, Android `#AARRGGBB` translucent colors and dynamic mobile `dimens.xml`, translucent contrast audit, JSON schema validation, expanded accessible components (`feedback` variants, checkbox/radio/switch, tabs, `<dialog>`), starter templates (Web App, Shadow DOM, Android XML), synced EN guide, build-generated token reference page (`/tokens.html`), 320px reflow & `forced-colors` QA, and reproducible QA lockfile.
+- Next: Android interaction states (color state lists, ripple, `aapt2` CI validation), multi-browser QA (Firefox/WebKit), and adoption across individual projects.
+- v1: stable versioned contracts, final CSS token naming/prefix policy (including `--text-*` disambiguation aliases) and migration guide.
 
 The contrast checks are not full WCAG conformance; browser interaction, visual and native Android validation are still required. No consumer project is modified automatically.
 
