@@ -28,9 +28,10 @@ Inter/Geist com fallback de sistema; JetBrains Mono/Geist Mono para telemetria. 
 ## 5. Componentes
 - Botão primário: accent e texto de contraste validado; secundário/ghost; danger com texto e fundo semânticos. Estados hover, active, focus-visible, disabled. Ações destrutivas com confirmação proporcional.
 - Cards: superfície, borda sutil, raio 16px; padding de acordo com densidade. Hover apenas quando interativos; cards acionáveis precisam de semântica real.
-- Inputs: borda de controle, label persistente, foco visível, erro associado via aria-describedby e aria-invalid.
-- Overlays: fundo sólido como fallback; blur discreto opcional. Modais devem gerenciar foco, Escape, retorno de foco e rótulos. A classe visual sozinha não implementa comportamento de modal.
-- Loading/empty/error: esqueleto no formato do conteúdo quando apropriado, texto de carregamento para leitores de tela, empty com orientação/ação, error com mensagem e retry quando possível. Não simule loading para ações instantâneas.
+- Inputs e seleção: borda de controle (`border-control`), label persistente, foco visível, erro associado via `aria-describedby` e `aria-invalid` (`.field-error`). Checkboxes/radios (`.choice`) e switches (`.switch` com `role="switch"`) preservam área de toque mínima e contraste em `forced-colors`.
+- Abas (`.tabs`, `.tab-list`, `.tab`): `role="tablist"`/`tab`/`tabpanel`, seleção com `--accent-subtle`, `--accent-text` e indicador `--accent-primary`, além de navegação por teclado (`ArrowLeft`, `ArrowRight`, `Home`, `End`).
+- Overlays e diálogos: fundo sólido como fallback; blur discreto opcional. Prefira `<dialog class="dialog">` nativo com `showModal()`, `Escape`, retorno de foco e `aria-labelledby`. A classe visual sozinha não implementa comportamento de modal.
+- Feedback e estados (`loading`/`empty`/`error`): banners semânticos `.feedback--success`, `.feedback--warning`, `.feedback--error` e `.feedback--info`; esqueleto no formato do conteúdo quando apropriado, texto de carregamento para leitores de tela, empty com orientação/ação, error com mensagem e retry quando possível. Não simule loading para ações instantâneas.
 
 ## 6. Layout e densidade
 Confortável: padding 24px, gap 16px, controles 40px; compacta: 12px, gap 8px, controles 36px; mobile: 16px, gap 12px, controles 48px. Touch target web recomendado 44px (48px no mobile); Android 48dp. Compacto não justifica reduzir área interativa em toque. Container até 1200px, adapte a largura ao conteúdo e contexto. Use grids responsivos, respeite texto ampliado e ordem de leitura.

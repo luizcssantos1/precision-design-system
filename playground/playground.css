@@ -6,3 +6,5 @@ body { margin: 0; }
 .swatch { display: grid; gap: var(--space-1); min-width: 0; }
 .swatch-sample { min-height: var(--space-8); border-radius: var(--radius-sm); border: 1px solid var(--border-control); }
 .swatch code { overflow-wrap: anywhere; font-size: var(--text-xs); }
+.choice-group { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-1); }
+.choice-group legend { font-weight: var(--weight-medium); color: var(--text-secondary); margin-bottom: var(--space-1); }

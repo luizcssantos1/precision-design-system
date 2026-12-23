@@ -31,3 +31,49 @@ function renderState(){
 }
 byId('state').addEventListener('change',renderState);
 renderSwatches();renderState();
+
+const tabs = [...document.querySelectorAll('#demo-tabs [role="tab"]')];
+function activateTab(tab, focusTab = false) {
+  for (const t of tabs) {
+    const selected = t === tab;
+    t.setAttribute('aria-selected', String(selected));
+    t.tabIndex = selected ? 0 : -1;
+    const panel = byId(t.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !selected;
+  }
+  if (focusTab) tab.focus();
+}
+for (const tab of tabs) {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', (e) => {
+    const idx = tabs.indexOf(tab);
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabs.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      activateTab(tabs[next], true);
+    }
+  });
+}
+
+const dialog = byId('demo-dialog');
+const openDialogBtn = byId('open-dialog');
+const dialogFeedback = byId('dialog-feedback');
+if (dialog && openDialogBtn && dialogFeedback) {
+  openDialogBtn.addEventListener('click', () => {
+    dialog.returnValue = '';
+    dialog.showModal();
+  });
+  byId('close-dialog-icon').addEventListener('click', () => dialog.close('cancelled'));
+  byId('cancel-dialog').addEventListener('click', () => dialog.close('cancelled'));
+  byId('confirm-dialog').addEventListener('click', () => dialog.close('confirmed'));
+  dialog.addEventListener('close', () => {
+    dialogFeedback.textContent = dialog.returnValue === 'confirmed'
+      ? 'Ação confirmada no diálogo.'
+      : 'Diálogo cancelado.';
+    openDialogBtn.focus();
+  });
+}

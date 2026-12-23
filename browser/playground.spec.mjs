@@ -119,6 +119,60 @@ test('nested dark theme override and button hover states',async({page})=>{
     });
   }).toBe(true);
 });
+test('choices, switch, keyboard tabs, and native dialog accessibility',async({page})=>{
+  await page.goto('/playground/');
+  await expect(page.locator('#demo-dialog')).toBeHidden();
+
+  // Checkbox, radio, switch interactions
+  const telemetry=page.locator('#opt-telemetry');
+  await expect(telemetry).toBeChecked();
+  await telemetry.uncheck();
+  await expect(telemetry).not.toBeChecked();
+
+  const alerts=page.getByRole('switch',{name:'Alertas em tempo real'});
+  await expect(alerts).toBeChecked();
+  await alerts.click();
+  await expect(alerts).not.toBeChecked();
+
+  const stageRadio=page.getByRole('radio',{name:'Homologação'});
+  await stageRadio.check();
+  await expect(stageRadio).toBeChecked();
+
+  // Tabs keyboard navigation
+  const tabOverview=page.getByRole('tab',{name:'Resumo'});
+  const tabTokens=page.getByRole('tab',{name:'Tokens'});
+  const tabA11y=page.getByRole('tab',{name:'Acessibilidade'});
+  await tabOverview.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tabTokens).toBeFocused();
+  await expect(tabTokens).toHaveAttribute('aria-selected','true');
+  await expect(page.locator('#panel-tokens')).toBeVisible();
+  await expect(page.locator('#panel-overview')).toBeHidden();
+  await page.keyboard.press('End');
+  await expect(tabA11y).toBeFocused();
+  await expect(page.locator('#panel-a11y')).toBeVisible();
+  await page.keyboard.press('Home');
+  await expect(tabOverview).toBeFocused();
+  await expect(page.locator('#panel-overview')).toBeVisible();
+
+  // Native dialog open, Axe audit while open, Escape close & focus restore
+  const openBtn=page.locator('#open-dialog');
+  await openBtn.click();
+  await expect(page.locator('#demo-dialog')).toBeVisible();
+  const dialogAxe=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']).analyze();
+  expect(dialogAxe.violations.map(v=>({id:v.id,impact:v.impact}))).toEqual([]);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('#demo-dialog')).toBeHidden();
+  await expect(page.locator('#dialog-feedback')).toContainText('cancelado');
+  await expect(openBtn).toBeFocused();
+
+  // Reopen and confirm
+  await openBtn.click();
+  await page.locator('#confirm-dialog').click();
+  await expect(page.locator('#demo-dialog')).toBeHidden();
+  await expect(page.locator('#dialog-feedback')).toContainText('confirmada');
+  await expect(openBtn).toBeFocused();
+});
 for(const theme of themes) for(const accent of accents){
   test('@visual '+theme+' '+accent,async({page},info)=>{
     await setup(page,theme,accent,info.project.name==='mobile'?'mobile':'comfortable');
