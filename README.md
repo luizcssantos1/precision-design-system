@@ -1,5 +1,7 @@
 # Precision Design System
 
+**[Manual operacional / Operations handbook](docs/OPERATIONS.md)** — contas, responsabilidades, processos, execução, validação e recuperação.
+
 [![CI](https://github.com/luizcssantos1/precision-design-system/actions/workflows/ci.yml/badge.svg)](https://github.com/luizcssantos1/precision-design-system/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
